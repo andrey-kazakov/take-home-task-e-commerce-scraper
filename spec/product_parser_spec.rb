@@ -15,7 +15,7 @@ RSpec.describe ECommerceScraper::ProductParser do
     expect(parsed.name).to eq("Dell Latitude 5480")
     expect(parsed.description).to eq('14" FHD, Core i5')
     expect(parsed.price).to eq(BigDecimal("1143.4"))
-    expect(parsed.hdd_options).to eq(%w[128 256 512 1024])
+    expect(parsed.hdd_options).to eq(%w[128 256 512])
     expect(parsed.colors).to eq([])
 
     expanded = parser.expand(parsed)
@@ -23,7 +23,6 @@ RSpec.describe ECommerceScraper::ProductParser do
       "Dell Latitude 5480 128 GB",
       "Dell Latitude 5480 256 GB",
       "Dell Latitude 5480 512 GB",
-      "Dell Latitude 5480 1024 GB"
     ])
     expect(expanded.map(&:colors).compact).to be_empty
   end

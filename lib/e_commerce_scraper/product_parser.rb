@@ -68,7 +68,7 @@ module ECommerceScraper
       return [] unless labels.any? { |text| text.include?("hdd") }
 
       values = []
-      doc.css(".swatches .swatch[value]").each do |node|
+      doc.css(".swatches .swatch[value]:not([disabled])").each do |node|
         value = normalize_text(node["value"])
         next if value.empty? || values.include?(value)
 
