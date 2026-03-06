@@ -22,7 +22,7 @@ module ECommerceScraper
     def parse(html, url:)
       doc = Nokogiri::HTML(html)
 
-      name = normalize_text(doc.at_css("[itemprop='name']")&.text)
+      name = normalize_text(doc.at_css("h4[itemprop='name']")&.text)
       description = normalize_text(doc.at_css("[itemprop='description']")&.text)
       price = parse_price(doc.at_css("[itemprop='price']")&.text)
 
