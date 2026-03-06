@@ -21,9 +21,8 @@ module ECommerceScraper
       SocketError
     ].freeze
 
-    def initialize(config:, logger: nil, random: Random.new)
+    def initialize(config:, random: Random.new)
       @config = config
-      @logger = logger
       @random = random
       @last_request_started_at = nil
     end
@@ -145,8 +144,7 @@ module ECommerceScraper
     def log_debug(message)
       return unless @config.debug
 
-      destination = @logger || $stderr
-      destination.puts("[DEBUG] #{message}")
+      $stderr.puts("[DEBUG] #{message}")
     end
 
     def error_label(error)

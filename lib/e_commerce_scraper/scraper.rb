@@ -3,7 +3,6 @@
 module ECommerceScraper
   class Scraper
     def initialize(config:, http_client: nil, crawler: nil, parser: nil)
-      @config = config
       @http_client = http_client || HttpClient.new(config: config)
       @crawler = crawler || Crawler.new(config: config, http_client: @http_client)
       @parser = parser || ProductParser.new
@@ -37,7 +36,7 @@ module ECommerceScraper
         "price" => decimal_to_number(product.price)
       }
 
-      result["colors"] = product.colors if product.colors && product.colors.size > 1
+      result["colors"] = product.colors if product.colors
       result
     end
 

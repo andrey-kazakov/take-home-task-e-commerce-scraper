@@ -4,10 +4,9 @@ require "set"
 
 module ECommerceScraper
   class Crawler
-    def initialize(config:, http_client:, logger: nil)
+    def initialize(config:, http_client:)
       @config = config
       @http_client = http_client
-      @logger = logger
     end
 
     def discover_product_urls
@@ -57,8 +56,7 @@ module ECommerceScraper
     def log_debug(message)
       return unless @config.debug
 
-      destination = @logger || $stderr
-      destination.puts("[DEBUG] #{message}")
+      $stderr.puts("[DEBUG] #{message}")
     end
   end
 end
