@@ -1,16 +1,25 @@
 # E-Commerce Scraper
 
-This is a test take-home task for Natter. It implements a simple web scraper as a CLI Ruby application. It scra pes e-commerce products listed on this target URL: https://webscraper.io/test-sites/e-commerce/static
+This is a test take-home task for Natter. It implements a simple web scraper as a CLI Ruby application. It scrapes e-commerce products listed on this target URL: https://webscraper.io/test-sites/e-commerce/static
 
-Usage: ./web_scraper.rb
-Debug usage (enables logging to STDERR): ./web_scraper.rb --debug
+Usage:
+```
+./web_scraper.rb
+```
+
+If it fails, try:
+```
+bundle exec ./web_scraper.rb
+```
 
 CLI options:
 
-- `--timeout-sec N` (default `10`)
-- `--max-retries N` (default `4`)
-- `--request-delay-ms N` (default `250`)
-- `--max-backoff-sec N` (default `20`)
+- `--help`: Print help
+- `--debug`: Enable debug logging to STDERR
+- `--timeout-sec N`: HTTP open/read timeout in seconds (default: 10)
+- `--max-retries N`: Retry attempts for retriable errors (default: 4)
+- `--request-delay-ms N`: Delay between request starts in ms (default: 250)
+- `--max-backoff-sec N`: Maximum exponential backoff in seconds (default: 20)
 
 The command writes a single JSON object to STDOUT:
 
@@ -33,6 +42,15 @@ The command writes a single JSON object to STDOUT:
 }
 ```
 
+It completes with exit code 0 if successfuly parsed all the products.
+
+# Limitations
+
+* It doesn't stream output JSON.
+* It doesn't scrape concurrently.
+* As there are time constraints, the app is mostly vibe-coded with critical manual fixes, but it corresponds to my personal standards of code quality: components are well-scoped and covered by tests.
+* Retry/limit logic is implemented and covered by tests, but isn't tested "in the wild", as I didn't encounter any errors or rate-limiting from the target website during development.
+
 # Dependencies
 
 The app requires Ruby to be installed. I've tested it on the latest Ruby 4.0.1.
@@ -46,7 +64,6 @@ bundle install
 ```
 
 Run tests:
-
 ```bash
 bundle exec rspec
 ```
